@@ -1,0 +1,6 @@
+{
+  "name": "Mr. Dane 2.0",
+  "description": "Feed Mr. Dane 2.0 flashing HKD dishes before time runs out and rack up the highest HKD score before he explodes, with live Gemini Vision food labeling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

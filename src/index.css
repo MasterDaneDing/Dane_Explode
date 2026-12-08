@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #fff6e5;
+    color: #2b2138;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+}
+
+@keyframes dane-tremble {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-3px, 1px) rotate(-1.1deg); }
+  40% { transform: translate(3px, -1px) rotate(1.1deg); }
+  60% { transform: translate(-2px, -2px) rotate(-0.8deg); }
+  80% { transform: translate(2px, 2px) rotate(0.8deg); }
+}
+
+@keyframes flash-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+@keyframes boom-pop {
+  0% { transform: scale(0.35) rotate(-8deg); opacity: 0.4; }
+  45% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+  75% { transform: scale(0.95) rotate(-2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes puff-float {
+  0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+  35% { transform: translateY(-6px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(-18px) scale(1.02); opacity: 0.92; }
+}
+
+.animate-dane-tremble {
+  animation: dane-tremble 0.2s infinite linear;
+}
+
+.animate-flash-pulse {
+  animation: flash-pulse 0.8s ease-in-out infinite;
+}
+
+.animate-boom-pop {
+  animation: boom-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-puff-float {
+  animation: puff-float 1.1s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dane-tremble,
+  .animate-flash-pulse,
+  .animate-boom-pop,
+  .animate-puff-float {
+    animation: none;
+  }
+}
