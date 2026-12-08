@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset';
 export interface FoodItem {
   id: string;
   name: string;
@@ -28,7 +29,7 @@ export const INITIAL_PANTRY: FoodItem[] = [
     name: 'Char Siu Rice',
     hkdValue: 58,
     fattening: 10,
-    imageUrl: '/src/assets/images/food_char_siu_rice_1796709978368.jpg',
+    imageUrl: asset('/src/assets/images/food_char_siu_rice_1796709978368.jpg'),
     sourceType: 'curated',
     visionNote: 'Glazed BBQ pork over steamed jasmine rice and choy sum.',
   },
@@ -37,7 +38,7 @@ export const INITIAL_PANTRY: FoodItem[] = [
     name: 'Peppersauce Steak',
     hkdValue: 680,
     fattening: 9,
-    imageUrl: '/src/assets/images/food_peppersauce_steak_1796709976975.jpg',
+    imageUrl: asset('/src/assets/images/food_peppersauce_steak_1796709976975.jpg'),
     sourceType: 'curated',
     visionNote: 'Sizzling seared ribeye in black pepper sauce.',
   },
@@ -46,7 +47,7 @@ export const INITIAL_PANTRY: FoodItem[] = [
     name: 'Bowl of Butter',
     hkdValue: 18,
     fattening: 32,
-    imageUrl: '/src/assets/images/food_bowl_of_butter_1796709978601.jpg',
+    imageUrl: asset('/src/assets/images/food_bowl_of_butter_1796709978601.jpg'),
     sourceType: 'curated',
     visionNote: 'Blocks and curls of pure rich dairy butter.',
   },
@@ -55,7 +56,7 @@ export const INITIAL_PANTRY: FoodItem[] = [
     name: 'Whale Blubber',
     hkdValue: 110,
     fattening: 35,
-    imageUrl: '/src/assets/images/food_whale_blubber_1796709979691.jpg',
+    imageUrl: asset('/src/assets/images/food_whale_blubber_1796709979691.jpg'),
     sourceType: 'curated',
     visionNote: 'Traditional Arctic muktuk cubes served on slate.',
   },
@@ -64,7 +65,7 @@ export const INITIAL_PANTRY: FoodItem[] = [
     name: 'Double Cheeseburger',
     hkdValue: 200,
     fattening: 18,
-    imageUrl: '/src/assets/images/food_double_burger_1796709980129.jpg',
+    imageUrl: asset('/src/assets/images/food_double_burger_1796709980129.jpg'),
     sourceType: 'curated',
     visionNote: 'Double beef patties stacked with melted cheddar.',
   },
@@ -73,7 +74,7 @@ export const INITIAL_PANTRY: FoodItem[] = [
     name: 'Giant Celebration Cake',
     hkdValue: 1450,
     fattening: 25,
-    imageUrl: '/src/assets/images/food_giant_cake_1796709981290.jpg',
+    imageUrl: asset('/src/assets/images/food_giant_cake_1796709981290.jpg'),
     sourceType: 'curated',
     visionNote: 'Triple-tier chocolate ganache cake with strawberries.',
   },
@@ -132,3 +133,4 @@ export const INITIAL_PANTRY: FoodItem[] = [
     visionNote: 'Gooey melted mozzarella and cheddar slice.',
   },
 ];
+
