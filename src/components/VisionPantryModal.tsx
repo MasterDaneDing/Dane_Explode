@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { apiUrl } from '../lib/api';
 import { Globe, Loader2, Trash2, Upload, X } from 'lucide-react';
 import { FoodItem } from '../data/pantry';
 import { FoodVisual } from './FoodVisual';
@@ -36,12 +37,12 @@ export const VisionPantryModal: React.FC<VisionPantryModalProps> = ({
     setIsFetchingWeb(true);
 
     try {
-      const response = await fetch('/api/food/web-discover', {
+      const response = await fetch(apiUrl('/api/food/web-discover'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           query: searchQuery.trim() || undefined,
-          count: 3,
+          count: 1,
         }),
       });
       const data = await response.json();
@@ -51,9 +52,11 @@ export const VisionPantryModal: React.FC<VisionPantryModalProps> = ({
       if (Array.isArray(data.dishes) && data.dishes.length > 0) {
         onAddDishes(data.dishes);
         setStatusMessage(
-          `Added ${data.dishes.length} new dishes labeled by AI Vision: ${data.dishes
-            .map((d: FoodItem) => d.name)
-            .join(', ')}.`,
+          data.dishes.length === 1
+            ? `Added a new dish labeled by AI Vision: ${data.dishes[0].name}.`
+            : `Added ${data.dishes.length} new dishes labeled by AI Vision: ${data.dishes
+                .map((d: FoodItem) => d.name)
+                .join(', ')}.`,
         );
         setSearchQuery('');
       }
@@ -81,7 +84,7 @@ export const VisionPantryModal: React.FC<VisionPantryModalProps> = ({
         reader.readAsDataURL(file);
       });
 
-      const response = await fetch('/api/food/analyze-image', {
+      const response = await fetch(apiUrl('/api/food/analyze-image'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

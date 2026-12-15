@@ -1,0 +1,6 @@
+name = "dane-gemini-proxy"
+main = "index.js"
+compatibility_date = "2025-12-01"
+[placement]
+mode = "targeted"
+region = "aws:us-east-1"

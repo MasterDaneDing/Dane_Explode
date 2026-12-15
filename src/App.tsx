@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { apiUrl } from './lib/api';
 import { Camera, Dumbbell, RotateCcw, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { FoodItem, GYM_WEIGHTS_ITEM, INITIAL_PANTRY } from './data/pantry';
 import { MrDaneSvg } from './components/MrDaneSvg';
@@ -30,6 +31,32 @@ function saveScores(entries: HighScoreEntry[]) {
     localStorage.setItem(HIGH_SCORES_KEY, JSON.stringify(entries.slice(0, 10)));
   } catch {
     // Ignore storage quota errors
+  }
+}
+
+const PANTRY_KEY = 'mr_dane_2_pantry_v1';
+const MAX_SAVED_PANTRY = 40;
+
+// Keep only the newest web/uploaded dishes so the default pantry can't grow forever.
+function loadSavedPantry(): FoodItem[] | null {
+  try {
+    const raw = localStorage.getItem(PANTRY_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return null;
+    const valid = parsed.filter((d) => d && typeof d.id === 'string' && typeof d.name === 'string');
+    return valid.length ? (valid as FoodItem[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function savePantry(pantry: FoodItem[]) {
+  try {
+    const keep = pantry.filter((d) => d.sourceType !== 'curated' && d.sourceType !== 'special').slice(0, MAX_SAVED_PANTRY);
+    localStorage.setItem(PANTRY_KEY, JSON.stringify(keep));
+  } catch {
+    // Ignore storage quota errors (base64 images can be large)
   }
 }
 
@@ -72,8 +99,8 @@ const SPEECH_REACTIONS = [
 
 export default function App() {
   const [gameState, setGameState] = useState<GameState>('TITLE_MENU');
-  const [pantry, setPantry] = useState<FoodItem[]>(INITIAL_PANTRY);
-  const [choices, setChoices] = useState<FoodItem[]>(() => pickThreeChoices(INITIAL_PANTRY));
+  const [pantry, setPantry] = useState<FoodItem[]>(() => loadSavedPantry() ?? INITIAL_PANTRY);
+  const [choices, setChoices] = useState<FoodItem[]>(() => pickThreeChoices(loadSavedPantry() ?? INITIAL_PANTRY));
   const [moneyHkd, setMoneyHkd] = useState(0);
   const [lastDeltaHkd, setLastDeltaHkd] = useState<number | null>(null);
   const [bloat, setBloat] = useState(0);
@@ -112,7 +139,11 @@ export default function App() {
   const explodeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    fetch('/api/health')
+    savePantry(pantry);
+  }, [pantry]);
+
+  useEffect(() => {
+    fetch(apiUrl('/api/health'))
       .then((res) => setBackendAvailable(res.ok))
       .catch(() => setBackendAvailable(false));
   }, []);
